@@ -1,0 +1,26 @@
+﻿@model AuthenticShoes_LTW.Models.Category
+
+@{
+    ViewBag.Title = "Chi tiết danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4 text-center font-weight-bold">Thông tin chi tiết danh mục</h2>
+
+<div class="card shadow p-4" style="max-width: 600px; margin: auto;">
+    <h4 class="text-primary mb-3">Danh mục</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-4 font-weight-bold">Tên danh mục:</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.CategoryName)</dd>
+    </dl>
+</div>
+
+<div class="text-center mt-4">
+    @Html.ActionLink("Cập nhật", "Edit", new { id = Model.CategoryID },
+        new { @class = "btn btn-warning mr-2" })
+
+    @Html.ActionLink("Quay lại danh sách", "Index", null,
+        new { @class = "btn btn-secondary" })
+</div>

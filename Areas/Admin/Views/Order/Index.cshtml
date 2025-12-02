@@ -1,0 +1,48 @@
+﻿@model PagedList.IPagedList<AuthenticShoes_LTW.Models.Order>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Quản lý đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Quản lý đơn hàng</h2>
+
+<form method="get" class="form-inline mb-3">
+    <input type="text" name="searchString" placeholder="Tìm khách hàng..."
+           value="@ViewBag.SearchString" class="form-control" />
+    @Html.DropDownList("statusFilter", (SelectList)ViewBag.StatusList, "-- Chọn trạng thái --", new { @class = "form-control ml-2" })
+    <button class="btn btn-primary ml-2">Lọc</button>
+</form>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Mã đơn</th>
+        <th>Khách hàng</th>
+        <th>Ngày đặt</th>
+        <th>Địa chỉ giao hàng</th>
+        <th>Tổng tiền</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.OrderID</td>
+            <td>@item.Customer.FullName</td>
+            <td>@item.OrderDate?.ToString("dd/MM/yyyy")</td>
+            <td>@item.ShippingAddress</td>
+            <td>@item.TotalAmount.ToString("C")</td>
+            <td>@item.OrderStatus</td>
+            <td>
+                <a href="/Admin/Order/Details/@item.OrderID" class="btn btn-info btn-sm">Chi tiết</a>
+                <a href="/Admin/Order/Edit/@item.OrderID" class="btn btn-warning btn-sm">Sửa trạng thái</a>
+            </td>
+        </tr>
+    }
+</table>
+
+<div class="text-center">
+    @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = ViewBag.SearchString, statusFilter = ViewBag.StatusFilter }))
+</div>

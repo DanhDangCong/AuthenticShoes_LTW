@@ -1,0 +1,36 @@
+﻿@model IEnumerable<AuthenticShoes_LTW.Models.Order>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>Mã đơn</th>
+            <th>Ngày đặt</th>
+            <th>Trạng thái</th>
+            <th>Địa chỉ giao hàng</th>
+            <th>Tổng tiền</th>
+            <th>Mã giảm giá</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.OrderID</td>
+                    <td>@(order.OrderDate.HasValue ? order.OrderDate.Value.ToString("dd/MM/yyyy") : "-")</td>
+                    <td>@order.OrderStatus</td>
+                    <td>@order.ShippingAddress</td>
+                    <td>@order.TotalAmount.ToString("C")</td>
+                    <td>@(order.Coupon != null ? order.Coupon.CouponCode : "-")</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">Không có đơn hàng nào</td>
+            </tr>
+        }
+    </tbody>
+</table>

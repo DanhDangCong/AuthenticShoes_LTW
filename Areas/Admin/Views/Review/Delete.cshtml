@@ -1,0 +1,24 @@
+﻿@model AuthenticShoes_LTW.Models.ProductReview
+
+@{
+    ViewBag.Title = "Xóa đánh giá";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="text-center mb-4">Xóa đánh giá sản phẩm</h2>
+
+<div class="alert alert-danger">
+    <p>Bạn có chắc chắn muốn xóa đánh giá của <strong>@Model.Customer?.CustomerName</strong> về sản phẩm <strong>@Model.Product?.ProductName</strong> không?</p>
+    <p>Bình luận: "@Model.ReviewText"</p>
+</div>
+
+@using (Html.BeginForm("DeleteConfirmed", "Review", new { id = Model.ReviewID }, FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">
+        <i class="fa fa-trash"></i> Xóa
+    </button>
+    <a href="/Admin/Review/Index" class="btn btn-secondary">
+        <i class="fa fa-arrow-left"></i> Hủy
+    </a>
+}

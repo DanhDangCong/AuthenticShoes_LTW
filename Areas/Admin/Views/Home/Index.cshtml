@@ -1,0 +1,106 @@
+﻿@{
+    ViewData["Title"] = "Home";
+    Layout = "/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="dashboard-container">
+    <h2 class="dashboard-title">Bảng Điều Khiển Admin</h2>
+    <a href="@Url.Action("Index", "Home", new { area = "Customer" })" class="btn btn-outline-secondary">
+        Về trang khách hàng
+    </a>
+    <div class="dashboard-grid">
+        <a href="/Admin/Product/Index" class="dashboard-box">
+            <i class="fa fa-shoe-prints"></i>
+            <span>Quản lý sản phẩm</span>
+        </a>
+        <a href="/Admin/Category/Index" class="dashboard-box">
+            <i class="fa fa-list"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        <a href="/Admin/Brand/Index" class="dashboard-box">
+            <i class="fa fa-tags"></i>
+            <span>Quản lý thương hiệu</span>
+        </a>
+        <a href="/Admin/Order/Index" class="dashboard-box">
+            <i class="fa fa-cart-shopping"></i>
+            <span>Quản lý đơn hàng</span>
+        </a>
+        <a href="/Admin/Account/Index" class="dashboard-box">
+            <i class="fa fa-user-gear"></i>
+            <span>Quản lý tài khoản</span>
+        </a>
+        <a href="/Admin/Coupon/Index" class="dashboard-box">
+            <i class="fa fa-ticket"></i>
+            <span>Mã giảm giá</span>
+        </a>
+        <a href="/Admin/Review/Index" class="dashboard-box">
+            <i class="fa fa-comments"></i>
+            <span>Đánh giá sản phẩm</span>
+        </a>
+        <a href="/Admin/Statistics/Index" class="dashboard-box">
+            <i class="fa fa-chart-pie"></i>
+            <span>Thống kê</span>
+        </a>
+    </div>
+</div>
+
+<style>
+    .dashboard-container {
+        padding: 50px;
+        background: rgba(255, 255, 255, 0.85);
+        border-radius: 15px;
+        min-height: calc(100vh - 100px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .dashboard-title {
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 40px;
+        color: #111;
+        text-align: center;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+        width: 100%;
+        max-width: 1200px;
+    }
+
+    .dashboard-box {
+        background: #ffffffcc;
+        padding: 35px 20px;
+        border-radius: 14px;
+        text-decoration: none;
+        color: #111;
+        font-size: 20px;
+        font-weight: 600;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        transition: 0.25s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .dashboard-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .dashboard-box i {
+            font-size: 50px;
+            margin-bottom: 14px;
+            color: #1a73e8;
+            transition: 0.25s ease;
+        }
+
+        .dashboard-box:hover i {
+            color: #4b6cb7;
+        }
+</style>

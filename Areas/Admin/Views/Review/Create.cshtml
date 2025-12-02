@@ -1,0 +1,42 @@
+﻿@model AuthenticShoes_LTW.Models.ProductReview
+
+@{
+    ViewBag.Title = "Thêm đánh giá mới";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="text-center mb-4">Thêm đánh giá mới</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.CustomerID, "Khách hàng")
+        @Html.DropDownListFor(m => m.CustomerID, new SelectList(ViewBag.Customers, "CustomerID", "CustomerName"), "Chọn khách hàng", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.ProductID, "Sản phẩm")
+        @Html.DropDownListFor(m => m.ProductID, new SelectList(ViewBag.Products, "ProductID", "ProductName"), "Chọn sản phẩm", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Rating, "Đánh giá (1-5)")
+        @Html.TextBoxFor(m => m.Rating, new { @class = "form-control", type = "number", min = "1", max = "5" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.ReviewText, "Bình luận")
+        @Html.TextAreaFor(m => m.ReviewText, new { @class = "form-control", rows = 4 })
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        <i class="fa fa-plus"></i> Thêm mới
+    </button>
+    <a href="/Admin/Review/Index" class="btn btn-secondary">
+        <i class="fa fa-arrow-left"></i> Hủy
+    </a>
+}
+
+

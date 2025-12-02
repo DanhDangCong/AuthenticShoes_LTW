@@ -1,0 +1,78 @@
+﻿@model IEnumerable<dynamic>
+@{
+    ViewBag.Title = "Thống kê đánh giá sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="text-center mb-4">Thống kê đánh giá sản phẩm</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4>Bảng thống kê</h4>
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Sản phẩm</th>
+                    <th>Số lượng đánh giá</th>
+                    <th>Đánh giá trung bình</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.ReviewCount</td>
+                        <td>@Math.Round(item.AvgRating ?? 0, 2)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="col-md-6">
+        <canvas id="pieChart" width="400" height="300"></canvas>
+
+        <h4 class="mt-4">Biểu đồ cột – đánh giá trung bình</h4>
+        <canvas id="barChart" width="400" height="300"></canvas>
+    </div>
+</div>
+
+@section Scripts{
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        var productNames = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.ProductNames));
+        var reviewCounts = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.ReviewCounts));
+        var avgRatings = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.AvgRatings));
+        var ctxPie = document.getElementById('pieChart').getContext('2d');
+        var pieChart = new Chart(ctxPie, {
+            type: 'pie',
+            data: {
+                labels: productNames,
+                datasets: [{
+                    label: 'Số lượng đánh giá',
+                    data: reviewCounts,
+                    backgroundColor: ['#FF6384','#36A2EB','#FFCE56','#4BC0C0','#9966FF','#FF9F40']
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+        });
+        var ctxBar = document.getElementById('barChart').getContext('2d');
+        var barChart = new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: productNames,
+                datasets: [{
+                    label: 'Đánh giá trung bình',
+                    data: avgRatings,
+                    backgroundColor: '#36A2EB'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { beginAtZero: true, max: 5 } },
+                plugins: { legend: { display: false } }
+            }
+        });
+    </script>
+}

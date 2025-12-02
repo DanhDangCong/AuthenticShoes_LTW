@@ -1,0 +1,51 @@
+﻿@model PagedList.IPagedList<AuthenticShoes_LTW.Models.Coupon>
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Quản lý mã giảm giá";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Quản lý mã giảm giá</h2>
+
+<form method="get" class="form-inline mb-3">
+    <input type="text" name="searchString" placeholder="Tìm mã giảm giá..."
+           value="@Request["searchString"]" class="form-control" />
+
+    <button class="btn btn-primary ml-2">Tìm</button>
+    <a href="/Admin/Coupon/Create" class="btn btn-success ml-2">Thêm mới</a>
+</form>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>ID</th>
+        <th>Mã giảm giá</th>
+        <th>Giảm (%)</th>
+        <th>Ngày hết hạn</th>
+        <th>Thao tác</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.CouponID</td>
+            <td>@item.CouponCode</td>
+            <td>@item.DiscountPercent</td>
+            <td>@item.EndDate.ToString("dd/MM/yyyy")</td>
+            <td>
+                <a href="/Admin/Coupon/Edit/@item.CouponID" class="btn btn-warning btn-sm">Sửa</a>
+                <a href="/Admin/Coupon/Details/@item.CouponID" class="btn btn-info btn-sm">Chi tiết</a>
+                <a href="/Admin/Coupon/Delete/@item.CouponID" class="btn btn-danger btn-sm">Xóa</a>
+            </td>
+        </tr>
+    }
+</table>
+
+<div class="text-center">
+    @Html.PagedListPager(
+        Model,
+        page => Url.Action("Index", new { page, searchString = Request["searchString"] }),
+        PagedListRenderOptions.Classic
+    )
+</div>
+

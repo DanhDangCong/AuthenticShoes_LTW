@@ -1,0 +1,36 @@
+﻿@model AuthenticShoes_LTW.Models.ProductReview
+
+@{
+    ViewBag.Title = "Chi tiết đánh giá";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="text-center mb-4">Chi tiết đánh giá sản phẩm</h2>
+
+<div class="card p-3 mb-3 shadow-sm">
+    <p><strong>ID:</strong> @Model.ReviewID</p>
+    <p><strong>Khách hàng:</strong> @Model.Customer?.CustomerName</p>
+    <p><strong>Sản phẩm:</strong> @Model.Product?.ProductName</p>
+    <p>
+        <strong>Đánh giá:</strong>
+        @if (Model.Rating.HasValue)
+        {
+            <span class="badge badge-success">@Model.Rating.Value / 5</span>
+        }
+        else
+        {
+            <span class="badge badge-secondary">Chưa đánh giá</span>
+        }
+    </p>
+    <p><strong>Bình luận:</strong> @Model.ReviewText</p>
+    <p><strong>Ngày tạo:</strong> @(Model.CreatedAt.HasValue ? Model.CreatedAt.Value.ToString("dd/MM/yyyy") : "Chưa có")</p>
+</div>
+
+<a href="/Admin/Review/Index" class="btn btn-primary">
+    <i class="fa fa-arrow-left"></i> Quay lại
+</a>
+<a href="/Admin/Review/Delete/@Model.ReviewID" class="btn btn-danger">
+    <i class="fa fa-trash"></i> Xóa
+</a>
+
+

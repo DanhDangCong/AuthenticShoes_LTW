@@ -1,0 +1,277 @@
+﻿@model AuthenticShoes_LTW.Models.ViewModels.CheckoutVM
+@using AuthenticShoes_LTW.Models.ViewModels
+@{
+    Layout = "~/Areas/Customer/Views/Shared/_CustomerLayout.cshtml";
+    var cart = Session["Cart"] as Cart ?? new Cart();
+}
+
+@{
+    decimal total = cart.TotalValue();
+    decimal discountAmount = 0m;
+    decimal finalTotal = total;
+    var coupon = Session["Coupon"] as AuthenticShoes_LTW.Models.Coupon;
+    if (coupon != null)
+    {
+        discountAmount = total * (coupon.DiscountPercent ?? 0m) / 100m;
+        finalTotal = total - discountAmount;
+    }
+}
+
+
+<div class="nk-checkout-page">
+    <h1 class="nk-checkout-title">Thanh toán</h1>
+
+    <div class="nk-checkout-grid">
+        <div class="nk-checkout-left">
+            <h2 class="nk-section-title">Thông tin giao hàng</h2>
+            @using (Html.BeginForm("Checkout", "Cart", new { area = "Customer" }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="nk-form-group">
+                    <label>Họ tên</label>
+                    @Html.TextBoxFor(m => m.FullName, new { @class = "nk-input" })
+                </div>
+
+                <div class="nk-form-row">
+                    <div class="nk-form-group half">
+                        <label>Số điện thoại</label>
+                        @Html.TextBoxFor(m => m.Phone, new { @class = "nk-input" })
+                    </div>
+                    <div class="nk-form-group half">
+                        <label>Email</label>
+                        @Html.TextBoxFor(m => m.Email, new { @class = "nk-input", type = "email" })
+                    </div>
+                </div>
+
+                <div class="nk-form-group">
+                    <label>Địa chỉ</label>
+                    @Html.TextAreaFor(m => m.Address, new { @class = "nk-input", rows = 3 })
+                </div>
+
+                <div class="nk-form-group">
+                    <label>Phương thức thanh toán</label>
+                    <div class="nk-radio-group">
+                        <label class="nk-radio-option">
+                            @Html.RadioButtonFor(m => m.PaymentMethod, "COD", new { @required = "required" })
+                            Thanh toán khi nhận hàng (COD)
+                        </label>
+                        <label class="nk-radio-option">
+                            @Html.RadioButtonFor(m => m.PaymentMethod, "BANK")
+                            Chuyển khoản ngân hàng
+                        </label>
+                        <label class="nk-radio-option">
+                            @Html.RadioButtonFor(m => m.PaymentMethod, "MOMO")
+                            Ví MoMo
+                        </label>
+                    </div>
+                    @Html.ValidationMessageFor(m => m.PaymentMethod, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="nk-form-group">
+                    <label>Mã giảm giá</label>
+                    @Html.TextBoxFor(m => m.CouponCode, new { @class = "nk-input", placeholder = "Nhập mã giảm giá nếu có" })
+                    @Html.ValidationMessageFor(m => m.CouponCode, "", new { @class = "text-danger" })
+                </div>
+
+                <button type="submit" class="nk-btn-primary">Đặt hàng</button>
+            }
+        </div>
+
+        <div class="nk-checkout-right">
+            <h2 class="nk-section-title">Tóm tắt đơn hàng</h2>
+
+            @if (!cart.Items.Any())
+            {
+                <p class="nk-empty">Giỏ hàng đang trống.</p>
+            }
+            else
+            {
+                <div class="nk-summary-list">
+                    @foreach (var item in cart.Items)
+                    {
+                        <div class="nk-summary-item">
+                            <div class="nk-summary-info">
+                                <div class="nk-summary-name">@item.ProductName</div>
+                                <div class="nk-summary-sub">Số lượng: @item.Quantity</div>
+                            </div>
+                            <div class="nk-summary-price">
+                                @item.TotalPrice.ToString("N0") ₫
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="nk-summary-footer">
+                    <div class="nk-summary-label">Tạm tính</div>
+                    <div class="nk-summary-value">@total.ToString("N0") ₫</div>
+                </div>
+
+                if (coupon != null && discountAmount > 0)
+                {
+                    <div class="nk-summary-footer" style="margin-top: 10px;">
+                        <div class="nk-summary-label">
+                            Giảm giá (@coupon.CouponCode - @coupon.DiscountPercent%)
+                        </div>
+                        <div class="nk-summary-value">@discountAmount.ToString("N0") ₫</div>
+                    </div>
+
+                    <div class="nk-summary-footer">
+                        <div class="nk-summary-label">Tổng sau giảm</div>
+                        <div class="nk-summary-value">@finalTotal.ToString("N0") ₫</div>
+                    </div>
+                }
+            }
+        </div>
+
+
+    </div>
+</div>
+
+
+<style>
+    body {
+        background-color: #f5f5f5;
+    }
+
+    .nk-checkout-page {
+        max-width: 1120px;
+        margin: 32px auto 48px;
+        padding: 0 16px;
+    }
+
+    .nk-checkout-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .nk-checkout-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1.4fr);
+        gap: 24px;
+    }
+
+    .nk-checkout-left, .nk-checkout-right {
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px 24px 28px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+
+    .nk-section-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    .nk-form-group {
+        margin-bottom: 16px;
+    }
+
+    .nk-form-row {
+        display: flex;
+        gap: 12px;
+    }
+
+        .nk-form-row .half {
+            flex: 1;
+        }
+
+    .nk-input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #d4d4d4;
+        font-size: 14px;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+        .nk-input:focus {
+            border-color: #111;
+        }
+
+    .nk-btn-primary {
+        width: 100%;
+        margin-top: 12px;
+        padding: 14px 18px;
+        border-radius: 999px;
+        border: none;
+        background: #111;
+        color: #fff;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        font-size: 12px;
+        cursor: pointer;
+        transition: background .15s ease, transform .1s ease;
+    }
+
+        .nk-btn-primary:hover {
+            background: #333;
+            transform: translateY(-1px);
+        }
+
+    .nk-summary-list {
+        border-top: 1px solid #e5e5e5;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .nk-summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+        .nk-summary-item:last-child {
+            border-bottom: none;
+        }
+
+    .nk-summary-name {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .nk-summary-sub {
+        font-size: 12px;
+        color: #777;
+        margin-top: 2px;
+    }
+
+    .nk-summary-price {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .nk-summary-footer {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 16px;
+        font-weight: 700;
+        font-size: 15px;
+    }
+
+    .nk-empty {
+        font-size: 14px;
+        color: #555;
+    }
+
+    .nk-radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 6px;
+    }
+
+    .nk-radio-option {
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+</style>

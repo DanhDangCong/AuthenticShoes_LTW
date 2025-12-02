@@ -1,0 +1,283 @@
+﻿@{
+    var username = Session["Username"] as string;
+    var isAdmin = !string.IsNullOrEmpty(username) && username.ToLower() == "admin";
+    var categories = ViewBag.Categories as List<AuthenticShoes_LTW.Models.Category>;
+    var brands = ViewBag.Brands as List<AuthenticShoes_LTW.Models.Brand>;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Authentic Shoes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="~/Content/Customer.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: #fff;
+            color: #222;
+            line-height: 1.6;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 60px;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        .logo img {
+            height: 110px;
+            width: auto;
+        }
+
+        .main-nav {
+            flex: 2;
+            display: flex;
+            justify-content: center;
+        }
+
+            .main-nav ul {
+                list-style: none;
+                display: flex;
+                gap: 40px;
+                align-items: center;
+            }
+
+                .main-nav ul li {
+                    position: relative;
+                }
+
+                    .main-nav ul li a {
+                        text-decoration: none;
+                        color: #111;
+                        font-weight: 600;
+                        transition: 0.3s;
+                    }
+
+                        .main-nav ul li a:hover {
+                            color: #007bff;
+                        }
+
+                    .main-nav ul li ul {
+                        display: none;
+                        position: absolute;
+                        top: 100%;
+                        left: 0;
+                        background: #fff;
+                        min-width: 180px;
+                        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+                        border-radius: 6px;
+                        z-index: 1000;
+                        padding: 0;
+                        margin: 0;
+                    }
+
+                    .main-nav ul li:hover > ul {
+                        display: block;
+                    }
+
+                    .main-nav ul li ul li {
+                        width: 100%;
+                    }
+
+                        .main-nav ul li ul li a {
+                            display: block;
+                            padding: 10px 16px;
+                            border-bottom: 1px solid #eee;
+                            white-space: nowrap;
+                        }
+
+                        .main-nav ul li ul li:last-child a {
+                            border-bottom: none;
+                        }
+
+                        .main-nav ul li ul li a:hover {
+                            background: #f9f9f9;
+                            color: #007bff;
+                        }
+
+        .right-section {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+            .right-section a {
+                text-decoration: none;
+                color: #111;
+                display: flex;
+                align-items: center;
+                transition: 0.3s;
+            }
+
+                .right-section a:hover {
+                    color: #007bff;
+                }
+
+        .cart-icon {
+            font-size: 20px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .user-dropdown {
+            position: relative;
+        }
+
+        .user-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            background: #fff;
+            min-width: 180px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            border-radius: 8px;
+            z-index: 1000;
+        }
+
+        .user-dropdown:hover .user-dropdown-content {
+            display: block;
+        }
+
+        .user-dropdown-content a {
+            display: block;
+            padding: 10px 16px;
+            color: #111;
+            text-decoration: none;
+            border-bottom: 1px solid #eee;
+        }
+
+            .user-dropdown-content a:last-child {
+                border-bottom: none;
+            }
+
+            .user-dropdown-content a:hover {
+                background: #f9f9f9;
+                color: #007bff;
+            }
+
+        .content {
+            margin-top: 20px;
+            padding: 20px 60px;
+            min-height: 80vh;
+        }
+
+        footer {
+            background: #f7f7f7;
+            text-align: center;
+            padding: 18px;
+            font-size: 14px;
+            margin-top: 40px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="@Url.Action("Index","Home", new { area="Customer" })">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQduiZtqAtUhvTjUkafpfMgrWwQUL5iDDaR3g&s" alt="Logo">
+            </a>
+        </div>
+
+        <nav class="main-nav">
+            <ul>
+                <li><a href="@Url.Action("Index","Home", new { area="Customer" })">TRANG CHỦ</a></li>
+
+                <li>
+                    <a href="@Url.Action("Index", "Product", new { area = "Customer" })">SẢN PHẨM</a>
+                    <ul>
+                        @if (categories != null)
+                        {
+                            foreach (var c in categories)
+                            {
+                                <li>
+                                    <a href="@Url.Action("Index","Product", new { area="Customer", categoryId = c.CategoryID })">
+                                        @c.CategoryName
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#">THƯƠNG HIỆU</a>
+                    <ul>
+                        @if (brands != null)
+                        {
+                            foreach (var b in brands)
+                            {
+                                <li>
+                                    <a href="@Url.Action("Index","Product", new { area="Customer", brandId = b.BrandID })">
+                                        @b.BrandName
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </li>
+
+                <li><a href="@Url.Action("Index","About", new { area="Customer" })">LIÊN HỆ</a></li>
+            </ul>
+        </nav>
+
+        <div class="right-section">
+            <div class="user-dropdown">
+                @if (!string.IsNullOrEmpty(username))
+                {
+                    <a href="#"><i class="fa fa-user"></i> @username</a>
+                    <div class="user-dropdown-content">
+                        <a href="@Url.Action("ProfileInfo", "Account", new { area = "Customer" })">Thông tin tài khoản</a>
+                        <a href="@Url.Action("OrderHistory", "Cart", new { area="Customer" })">Lịch sử giao dịch</a>
+                        @if (isAdmin)
+                        {
+                            <a href="@Url.Action("Index", "Home", new { area="Admin" })" style="color:#d9534f;">
+                                <i class="fa fa-lock"></i> Admin
+                            </a>
+                        }
+                        <a href="@Url.Action("Logout", "Account", new { area="Customer" })">Đăng xuất</a>
+                    </div>
+                }
+                else
+                {
+                    <a href="@Url.Action("Login","Account", new { area="Customer" })"><i class="fa fa-user"></i> Tài khoản</a>
+                }
+            </div>
+
+
+            <a href="@Url.Action("Index", "Cart", new { area="Customer" })" class="cart-icon">
+                <i class="fa fa-shopping-cart"></i>
+            </a>
+
+        </div>
+    </header>
+
+    <div class="content">
+        @RenderBody()
+    </div>
+
+    <footer>
+        © 2025 Authentic Shoes – All Rights Reserved.
+    </footer>
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

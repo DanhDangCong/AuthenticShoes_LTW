@@ -1,0 +1,61 @@
+﻿@model AuthenticShoes_LTW.Models.ViewModels.ProductSearchVM
+@using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Quản lý sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<form method="get" class="form-inline mb-3">
+    <input type="text" name="searchString" class="form-control" placeholder="Tìm sản phẩm..."
+           value="@ViewBag.SearchString" />
+    <select name="categoryFilter" class="form-control ml-2">
+        <option value="">-- Tất cả danh mục --</option>
+        @foreach (var c in ViewBag.Categories)
+        {
+            <option value="@c.CategoryID" @(ViewBag.CategoryFilter == c.CategoryID ? "selected" : "")>@c.CategoryName</option>
+        }
+    </select>
+    <button class="btn btn-primary ml-2">Lọc</button>
+    <a href="@Url.Action("PVCreateEditProduct")" class="btn btn-success ml-2">Thêm sản phẩm</a>
+</form>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Ảnh</th>
+        <th>Giá (VND)</th>
+        <th>Kho</th>
+        <th>Thao tác</th>
+    </tr>
+    @foreach (var item in Model.Products)
+    {
+        <tr>
+            <td>@item.ProductID</td>
+            <td>@item.ProductName</td>
+            <td>
+                @if (!string.IsNullOrEmpty(item.ImageUrl))
+                {
+                    <img src="@item.ImageUrl" width="60" height="60" style="object-fit:cover; border:1px solid #ccc;" />
+                }
+                else
+                {
+                    <span>Chưa có ảnh</span>
+                }
+            </td>
+            <td>@item.Price.ToString("N0")</td>
+            <td>@item.StockQuantity</td>
+            <td>
+                <a href="@Url.Action("PVCreateEditProduct", new { id = item.ProductID, searchString = ViewBag.SearchString, categoryFilter = ViewBag.CategoryFilter, page = Model.Products.PageNumber })" class="btn btn-warning btn-sm">Sửa</a>
+                <a href="@Url.Action("Delete", new { id = item.ProductID })" class="btn btn-danger btn-sm">Xóa</a>
+            </td>
+        </tr>
+    }
+</table>
+
+<div class="text-center">
+    @Html.PagedListPager(Model.Products, page => Url.Action("Index", new { page, searchString = ViewBag.SearchString, categoryFilter = ViewBag.CategoryFilter }), PagedListRenderOptions.Classic)
+</div>

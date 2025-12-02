@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d93eb41c822b4c2ca54ae20d855a2137" Name="Diagram1" ZoomLevel="96">
+        <EntityTypeShape EntityType="AuthenticShoesModel.Brand" Width="1.5" PointX="0.5" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="AuthenticShoesModel.Category" Width="1.5" PointX="0.5" PointY="0.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AuthenticShoesModel.Coupon" Width="1.5" PointX="0.5" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="AuthenticShoesModel.Customer" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="AuthenticShoesModel.Order" Width="1.5" PointX="11.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AuthenticShoesModel.OrderDetail" Width="1.5" PointX="6.5" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="AuthenticShoesModel.Product" Width="1.5" PointX="3.625" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="AuthenticShoesModel.ProductReview" Width="1.5" PointX="8.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="AuthenticShoesModel.ShippingAddress" Width="1.5" PointX="7.5" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="AuthenticShoesModel.sysdiagrams" Width="1.5" PointX="11.625" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="AuthenticShoesModel.User" Width="1.5" PointX="5.25" PointY="6.375" IsExpanded="true" />
+        <AssociationConnector Association="AuthenticShoesModel.FK__Product__BrandID__4316F928" ManuallyRouted="false" />
+        <AssociationConnector Association="AuthenticShoesModel.FK__Product__Categor__440B1D61" ManuallyRouted="false" />
+        <AssociationConnector Association="AuthenticShoesModel.FK__Order__CouponID__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="AuthenticShoesModel.FK__Order__CustomerI__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="AuthenticShoesModel.FK__ProductRe__Custo__49C3F6B7" ManuallyRouted="false" />
+        <AssociationConnector Association="AuthenticShoesModel.FK__ShippingA__Custo__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="AuthenticShoesModel.FK_Customer_User" ManuallyRouted="false" />
+        <AssociationConnector Association="AuthenticShoesModel.FK__OrderDeta__Order__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="AuthenticShoesModel.FK__OrderDeta__Produ__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="AuthenticShoesModel.FK__ProductRe__Produ__48CFD27E" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

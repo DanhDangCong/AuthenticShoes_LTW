@@ -1,0 +1,17 @@
+﻿@model AuthenticShoes_LTW.Models.Customer
+
+@{
+    ViewBag.Title = "Sửa tài khoản";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Sửa tài khoản</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.CustomerID)
+    @Html.Partial("PVAccountCreateEdit", Model)
+    <button type="submit" class="btn btn-primary">Cập nhật</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại</a>
+}

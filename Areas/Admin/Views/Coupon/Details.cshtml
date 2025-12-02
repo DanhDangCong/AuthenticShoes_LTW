@@ -1,0 +1,25 @@
+﻿@model AuthenticShoes_LTW.Models.Coupon
+@{
+    ViewBag.Title = "Chi tiết mã giảm giá";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Chi tiết mã giảm giá</h2>
+
+<dl class="dl-horizontal">
+    <dt>Mã giảm giá</dt>
+    <dd>@Model.CouponCode</dd>
+
+    <dt>Giảm (%)</dt>
+    <dd>@Model.DiscountPercent</dd>
+
+    <dt>Ngày hết hạn</dt>
+    <dd>@Model.EndDate</dd>
+</dl>
+
+<p>
+    @Html.ActionLink("Sửa", "Edit", new { id = Model.CouponID }, new { @class = "btn btn-warning" })
+    @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-secondary" })
+</p>
+
+

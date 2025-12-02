@@ -1,0 +1,64 @@
+﻿@model AuthenticShoes_LTW.Models.Product
+
+@{
+    ViewBag.Title = Model.ProductID > 0 ? "Sửa sản phẩm" : "Thêm sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm("PVCreateEditProduct", "Product", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.ProductID)
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.ProductName)
+        @Html.TextBoxFor(m => m.ProductName, new { @class = "form-control", maxlength = "100" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.BrandID, "Thương hiệu")
+        @Html.DropDownListFor(m => m.BrandID, (SelectList)ViewBag.BrandID, "-- Chọn thương hiệu --", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.CategoryID, "Danh mục")
+        @Html.DropDownListFor(m => m.CategoryID, (SelectList)ViewBag.CategoryID, "-- Chọn danh mục --", new { @class = "form-control" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.ProductDescription, "Mô tả")
+        @Html.TextAreaFor(m => m.ProductDescription, new { @class = "form-control", rows = 4 })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Price, "Giá (VND)")
+        @Html.TextBoxFor(m => m.Price, new { @class = "form-control", type = "number", step = "0.01", min = "0", max = "100000000" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.StockQuantity, "Số lượng")
+        @Html.TextBoxFor(m => m.StockQuantity, new { @class = "form-control", type = "number", min = "0" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.ImageUrl, "Ảnh sản phẩm (URL)")
+        @Html.TextBoxFor(m => m.ImageUrl, new { @class = "form-control", placeholder = "https://..." })
+        <img id="previewImg" src="@Model.ImageUrl"
+             style="max-width:150px; margin-top:10px; border:1px solid #ddd; display:@(string.IsNullOrEmpty(Model.ImageUrl) ? "none" : "block");" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">@ViewBag.Title</button>
+    <a href="@Url.Action("Index", "Product")" class="btn btn-secondary">Hủy</a>
+}
+
+@section Scripts {
+    <script>
+        document.getElementById("ImageUrl").addEventListener("input", function () {
+            var img = document.getElementById("previewImg");
+            img.src = this.value;
+            img.style.display = this.value ? "block" : "none";
+        });
+    </script>
+}

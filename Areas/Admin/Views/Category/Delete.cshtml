@@ -1,0 +1,18 @@
+﻿@model AuthenticShoes_LTW.Models.Category
+
+@{
+    ViewBag.Title = "Xóa danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Xóa danh mục</h2>
+
+<h3>Bạn có chắc chắn muốn xóa danh mục: <strong>@Model.CategoryName</strong> không?</h3>
+
+@using (Html.BeginForm("DeleteConfirmed", "Category", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.CategoryID)
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+}

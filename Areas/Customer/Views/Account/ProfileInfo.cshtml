@@ -1,0 +1,276 @@
+﻿@model AuthenticShoes_LTW.Models.Customer
+@{
+    ViewBag.Title = "Thông tin cá nhân";
+    Layout = "~/Areas/Customer/Views/Shared/_CustomerLayout.cshtml";
+}
+
+<div class="container mt-4 mb-5">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="mb-4">
+                <i class="fas fa-user-circle"></i> Thông tin cá nhân
+            </h2>
+        </div>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <i class="fas fa-check-circle"></i> @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow mb-4">
+        <div class="card-header bg-info text-white">
+            <h4 class="mb-0"><i class="fas fa-id-card"></i> Thông tin tài khoản</h4>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th>Tên đăng nhập:</th>
+                            <td>@Model.Username</td>
+                        </tr>
+                        <tr>
+                            <th>Họ và tên:</th>
+                            <td>@Model.FullName</td>
+                        </tr>
+                        <tr>
+                            <th>Email:</th>
+                            <td>@Model.Email</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="col-md-6">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th>Số điện thoại:</th>
+                            <td>@Model.PhoneNumber</td>
+                        </tr>
+                        <tr>
+                            <th>Địa chỉ:</th>
+                            <td>@Model.DefaultAddress</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <hr />
+            <div class="text-center">
+                @Html.ActionLink("Chỉnh sửa thông tin", "EditProfile", "Account",
+                    new { area = "Customer" }, new { @class = "btn btn-soft-dark me-2" })
+                @Html.ActionLink("Đăng xuất", "Logout", "Account",
+                    new { area = "Customer" },
+                    new { @class = "btn btn-danger", onclick = "return confirm('Bạn có chắc muốn đăng xuất?');" })
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h4><i class="fas fa-edit"></i> Cập nhật thông tin liên hệ</h4>
+                    @using (Html.BeginForm("UpdateContact", "Account", new { area = "Customer" }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="form-group mb-3">
+                            <label>Số điện thoại:</label>
+                            @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control" })
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Email:</label>
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", type = "email" })
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Địa chỉ:</label>
+                            @Html.TextAreaFor(m => m.DefaultAddress, new { @class = "form-control", rows = "3" })
+                        </div>
+                        <button type="submit" class="btn btn-soft-dark">
+                            <i class="fas fa-save"></i> Cập nhật
+                        </button>
+                    }
+                </div>
+                <div class="col-md-6">
+                    <h4><i class="fas fa-key"></i> Đổi mật khẩu</h4>
+                    @using (Html.BeginForm("ChangePassword", "Account", new { area = "Customer" }, FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="form-group mb-3">
+                            <label>Mật khẩu hiện tại:</label>
+                            <input type="password" name="currentPassword" class="form-control" required />
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Mật khẩu mới:</label>
+                            <input type="password" name="newPassword" class="form-control" required />
+                        </div>
+                        <div class="form-group mb-3">
+                            <label>Xác nhận mật khẩu mới:</label>
+                            <input type="password" name="confirmPassword" class="form-control" required />
+                        </div>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-lock"></i> Đổi mật khẩu
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Nền chung nhạt, chữ đậm */
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f3f4f6;
+        color: #111827;
+        margin: 0;
+    }
+
+    .container.mt-4.mb-5 {
+        padding-top: 24px;
+        padding-bottom: 40px;
+    }
+
+    h2 {
+        font-weight: 700;
+        font-size: 24px;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: #111827;
+    }
+
+    h4 {
+        font-weight: 600;
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        color: #374151;
+        margin-bottom: 16px;
+    }
+
+    .card {
+        border-radius: 16px;
+        border: 1px solid #e5e7eb;
+        background-color: #ffffff;
+        color: #111827;
+        box-shadow: 0 10px 25px rgba(15,23,42,0.06);
+    }
+
+    .card-header {
+        border-radius: 16px 16px 0 0 !important;
+        border-bottom: 1px solid #e5e7eb;
+        background: linear-gradient(90deg, #111827, #4b5563);
+        color: #f9fafb;
+    }
+
+        .card-header h4,
+        .card-header i {
+            color: inherit;
+        }
+
+    /* Căn bảng thông tin gọn, thụt đều */
+    .card-body > .row {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .table-borderless {
+        margin-bottom: 0;
+    }
+
+        .table-borderless th,
+        .table-borderless td {
+            padding-top: 4px;
+            padding-bottom: 4px;
+            vertical-align: middle;
+        }
+
+        .table-borderless th {
+            width: 170px;
+            text-align: left;
+            padding-right: 16px;
+            color: #6b7280;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: .10em;
+        }
+
+        .table-borderless td {
+            color: #111827;
+            font-weight: 500;
+        }
+
+    /* Input & textarea */
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        background-color: #f9fafb;
+        color: #111827;
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+        .form-control:focus {
+            border-color: #111827;
+            box-shadow: 0 0 0 1px #11182710;
+            background-color: #ffffff;
+            color: #111827;
+        }
+
+    textarea.form-control {
+        border-radius: 12px;
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    label {
+        font-size: 13px;
+        color: #4b5563;
+        margin-bottom: 4px;
+    }
+
+    /* Nút xám chữ trắng */
+    .btn-soft-dark {
+        background-color: #4b5563;
+        border-color: #4b5563;
+        color: #ffffff;
+        border-radius: 999px;
+        padding: 8px 26px;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+        .btn-soft-dark:hover {
+            background-color: #374151;
+            border-color: #374151;
+            color: #ffffff;
+        }
+
+    .btn-danger {
+        border-radius: 999px;
+        padding: 8px 20px;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    .alert-success {
+        background-color: #ecfdf3;
+        border-color: #bbf7d0;
+        color: #166534;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    hr {
+        border-color: #e5e7eb;
+        margin-top: 16px;
+        margin-bottom: 16px;
+    }
+</style>

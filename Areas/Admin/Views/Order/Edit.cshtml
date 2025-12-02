@@ -1,0 +1,23 @@
+﻿@model AuthenticShoes_LTW.Models.Order
+
+@{
+    ViewBag.Title = "Cập nhật trạng thái đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Cập nhật trạng thái - @Model.OrderID</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        <label>Trạng thái</label>
+        @Html.DropDownListFor(m => m.OrderStatus, (SelectList)ViewBag.StatusList, "-- Chọn trạng thái --", new { @class = "form-control" })
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cập nhật</button>
+    <a href="/Admin/Order" class="btn btn-secondary">Quay lại</a>
+}
+
+

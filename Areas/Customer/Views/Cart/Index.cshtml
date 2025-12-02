@@ -1,0 +1,349 @@
+﻿@using AuthenticShoes_LTW.Models
+@using AuthenticShoes_LTW.Models.ViewModels
+
+@model Cart
+
+@{
+    Layout = "~/Areas/Customer/Views/Shared/_CustomerLayout.cshtml";
+}
+
+<div class="cart-page">
+    <div class="hero-section">
+        <h1>Giỏ hàng của bạn</h1>
+        <p>Kiểm tra lại sản phẩm trước khi thanh toán.</p>
+        <a class="btn-explore" href="@Url.Action("Index", "Product", new { area = "Customer" })">
+            Tiếp tục mua sắm
+        </a>
+    </div>
+
+    <div class="cart-content">
+        @if (!Model.Items.Any())
+        {
+            <div class="empty-cart">
+                <p>Giỏ hàng đang trống.</p>
+                <a class="btn-explore" href="@Url.Action("Index", "Product", new { area = "Customer" })">
+                    Mua sắm ngay
+                </a>
+            </div>
+        }
+        else
+        {
+            <h3 class="section-title">Sản phẩm trong giỏ</h3>
+
+            <table class="table cart-table">
+                <thead>
+                    <tr>
+                        <th>Ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Đơn giá</th>
+                        <th>Số lượng</th>
+                        <th>Thành tiền</th>
+                        <th>Xóa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr data-id="@item.ProductId">
+                            <td>
+                                <img src="@item.ProductImage" alt="@item.ProductName"
+                                     class="cart-product-image" />
+                            </td>
+                            <td class="cart-product-name">@item.ProductName</td>
+                            <td class="unit-price" data-price="@item.UnitPrice">
+                                @String.Format("{0:N0}₫", item.UnitPrice)
+                            </td>
+                            <td>
+                                <input type="number" class="qty" value="@item.Quantity" min="1" />
+                            </td>
+                            <td class="line-total">
+                                @String.Format("{0:N0}₫", item.TotalPrice)
+                            </td>
+                            <td>
+                                <form action="@Url.Action("Remove", "Cart", new { area = "Customer" })"
+                                      method="post" style="margin:0">
+                                    <input type="hidden" name="ProductID" value="@item.ProductId" />
+                                    <button class="remove-btn" type="submit" title="Xóa sản phẩm">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="3 6 5 6 21 6" />
+                                            <path d="M19 6l-1 14H6L5 6m5 0V4h4v2" />
+                                        </svg>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="cart-footer">
+                <div class="cart-total-label">Tổng tiền:</div>
+                <div class="cart-total-value" id="cart-total">
+                    @String.Format("{0:N0}₫", Model.TotalValue())
+                </div>
+                <a class="btn-checkout"
+                   href="@Url.Action("Checkout", "Cart", new { area = "Customer" })">
+                    Thanh toán
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function formatMoney(n) {
+        return n.toLocaleString("vi-VN") + "₫";
+    }
+
+    function updateLine(row) {
+        let price = parseInt(row.querySelector(".unit-price").dataset.price);
+        let qty = parseInt(row.querySelector(".qty").value);
+        let total = price * qty;
+        row.querySelector(".line-total").innerText = formatMoney(total);
+    }
+
+    function updateTotal() {
+        let sum = 0;
+        document.querySelectorAll(".line-total").forEach(cell => {
+            let number = cell.innerText.replace(/\D/g, "");
+            if (number) {
+                sum += parseInt(number);
+            }
+        });
+        document.getElementById("cart-total").innerText = formatMoney(sum);
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".qty").forEach(input => {
+            input.addEventListener("change", function () {
+                let row = this.closest("tr");
+                if (parseInt(this.value) < 1 || isNaN(parseInt(this.value))) {
+                    this.value = 1;
+                }
+                updateLine(row);
+                updateTotal();
+            });
+        });
+
+        document.querySelectorAll("tbody tr").forEach(row => updateLine(row));
+        updateTotal();
+    });
+</script>
+
+<style>
+    .cart-page {
+        max-width: 1120px;
+        margin: 32px auto 48px;
+        padding: 0 16px;
+    }
+
+    .hero-section {
+        background: url('https://cellphones.com.vn/sforum/wp-content/uploads/2023/08/hinh-nen-desktop-58.jpg') no-repeat center center;
+        background-size: cover;
+        padding: 80px 20px;
+        text-align: center;
+        color: #fff;
+        border-radius: 20px;
+        margin-bottom: 32px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-section::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.45);
+        border-radius: 20px;
+        z-index: 0;
+    }
+
+    .hero-section h1, .hero-section p, .hero-section a {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-section h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .hero-section p {
+        font-size: 14px;
+        margin-bottom: 16px;
+        opacity: 0.9;
+    }
+
+    .btn-explore {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 22px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.25s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        background: linear-gradient(135deg, #ff7a18, #af002d 90%);
+        color: #fff !important;
+    }
+
+    .btn-explore:hover {
+        transform: scale(1.06);
+        box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        opacity: 0.9;
+    }
+
+    .cart-content {
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px 24px 24px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 32px 0 8px;
+    }
+
+    .empty-cart p {
+        margin-bottom: 16px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .section-title {
+        margin: 8px 0 16px;
+        font-weight: 700;
+        font-size: 18px;
+    }
+
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 8px;
+        background: #fff;
+    }
+
+    .cart-table thead {
+        background: #f8f9fa;
+    }
+
+    .cart-table th,
+    .cart-table td {
+        padding: 12px 10px;
+        font-size: 14px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .cart-table th {
+        text-align: left;
+        color: #555;
+        font-weight: 600;
+    }
+
+    .cart-table th:nth-child(1),
+    .cart-table th:nth-child(3),
+    .cart-table th:nth-child(4),
+    .cart-table th:nth-child(5),
+    .cart-table th:nth-child(6) {
+        text-align: center;
+    }
+
+    .cart-table td:nth-child(1),
+    .cart-table td:nth-child(3),
+    .cart-table td:nth-child(4),
+    .cart-table td:nth-child(5),
+    .cart-table td:nth-child(6) {
+        text-align: center;
+    }
+
+    .cart-product-name {
+        text-align: left;
+        max-width: 260px;
+    }
+
+    .cart-table tbody tr:hover {
+        background: #fafafa;
+    }
+
+    .cart-product-image {
+        width: 72px;
+        height: 72px;
+        object-fit: contain;
+    }
+
+    .qty {
+        width: 60px;
+        padding: 4px 6px;
+        border-radius: 6px;
+        border: 1px solid #d4d4d4;
+        text-align: center;
+        font-size: 13px;
+        outline: none;
+    }
+
+    .qty:focus {
+        border-color: #111;
+    }
+
+    .remove-btn {
+        background: #fff;
+        border: 1px solid #ff4d4f;
+        color: #ff4d4f;
+        padding: 4px 6px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background .15s ease, color .15s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .remove-btn:hover {
+        background: #ff4d4f;
+        color: #fff;
+    }
+
+    .cart-footer {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 16px;
+        margin-top: 12px;
+    }
+
+    .cart-total-label {
+        font-weight: 600;
+        color: #555;
+    }
+
+    .cart-total-value {
+        font-weight: 700;
+        font-size: 18px;
+        color: #111;
+    }
+
+    .btn-checkout {
+        background: #111;
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-weight: 700;
+        text-decoration: none;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        font-size: 12px;
+        transition: background .15s ease, transform .1s ease;
+    }
+
+    .btn-checkout:hover {
+        background: #333;
+        transform: translateY(-1px);
+    }
+</style>

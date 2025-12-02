@@ -1,0 +1,140 @@
+﻿@using AuthenticShoes_LTW.Models.ViewModels
+@{
+    Layout = "~/Areas/Customer/Views/Shared/_CustomerLayout.cshtml";
+    var products = ViewBag.Products as List<ProductVM>;
+    var brands = ViewBag.Brands as List<AuthenticShoes_LTW.Models.Brand>;
+    var categories = ViewBag.Categories as List<AuthenticShoes_LTW.Models.Category>;
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Sản phẩm</h2>
+    <div class="product-grid">
+        @if (products != null && products.Count > 0)
+        {
+            foreach (var p in products)
+            {
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="@(!string.IsNullOrEmpty(p.ImageUrl) ? p.ImageUrl : "https://via.placeholder.com/250x250?text=No+Image")" alt="@p.ProductName" />
+                    </div>
+                    <div class="product-brand">@p.BrandName</div>
+                    <div class="product-name">@p.ProductName</div>
+                    <div class="product-price">@String.Format("{0:N0}₫", p.Price)</div>
+                    <div class="product-actions mt-2">
+                        <a href="@Url.Action("Details","Product", new { area="Customer", id=p.ProductID })" class="btn btn-outline-primary btn-sm me-2">Chi tiết</a>
+                        <a href="@Url.Action("AddToCart","Cart", new { area="Customer", ProductID=p.ProductID })" class="btn btn-primary btn-sm">
+                            <i class="fa fa-shopping-cart"></i> Thêm vào giỏ
+                        </a>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <p>Chưa có sản phẩm nào.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+        gap: 20px;
+    }
+
+    .product-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 12px;
+        text-align: center;
+        background: #fff;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+        }
+
+    .product-brand {
+        font-weight: 700;
+        margin-top: 8px;
+        color: #333;
+    }
+
+    .product-name {
+        font-size: 14px;
+        margin-top: 4px;
+        color: #333;
+        min-height: 36px;
+    }
+
+    .product-price {
+        color: #e60000;
+        font-weight: 700;
+        margin-top: 6px;
+    }
+
+    .product-actions .btn {
+        font-size: 14px;
+        border-radius: 30px;
+        padding: 10px 20px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.25s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .product-actions .btn-outline-primary {
+        background: linear-gradient(135deg, #f0f0f0, #dcdcdc 90%);
+        color: #007bff;
+        border: none;
+    }
+
+        .product-actions .btn-outline-primary:hover {
+            background: linear-gradient(135deg, #e0e0e0, #c8c8c8 90%);
+            color: #0056b3;
+            transform: scale(1.06);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+    .product-actions .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: linear-gradient(135deg, #ff7a18, #af002d 90%);
+        color: #fff;
+        border: none;
+    }
+
+        .product-actions .btn-primary i.fa-shopping-cart {
+            font-size: 16px;
+            transition: transform 0.25s ease;
+        }
+
+        .product-actions .btn-primary:hover {
+            transform: scale(1.06);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            opacity: 0.95;
+        }
+
+            .product-actions .btn-primary:hover i.fa-shopping-cart {
+                transform: translateY(-2px) scale(1.1);
+            }
+
+    .product-actions .me-2 {
+        margin-right: 8px;
+    }
+</style>

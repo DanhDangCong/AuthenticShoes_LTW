@@ -1,0 +1,14 @@
+﻿@model AuthenticShoes_LTW.Models.Brand
+
+@{
+    ViewBag.Title = "Thêm thương hiệu";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+@using (Html.BeginForm("Create", "Brand", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.Partial("PVBrandCreateEdit", Model)
+}

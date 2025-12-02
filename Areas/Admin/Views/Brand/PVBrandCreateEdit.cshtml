@@ -1,0 +1,24 @@
+﻿@model AuthenticShoes_LTW.Models.Brand
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+@using (Html.BeginForm("CreateOrEdit", "Brand", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m => m.BrandID)
+
+    <div class="form-group row mb-3">
+        <label class="col-md-2 col-form-label">Tên thương hiệu</label>
+        <div class="col-md-6">
+            @Html.EditorFor(model => model.BrandName, new { htmlAttributes = new { @class = "form-control", placeholder = "Nhập tên thương hiệu", maxlength = "50" } })
+            @Html.ValidationMessageFor(model => model.BrandName, "", new { @class = "text-danger mt-1" })
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-8 offset-md-2">
+            <button type="submit" class="btn btn-primary me-2">@((Model.BrandID == 0) ? "Thêm" : "Cập nhật")</button>
+            @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+}

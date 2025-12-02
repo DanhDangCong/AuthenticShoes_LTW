@@ -1,0 +1,202 @@
+﻿@using AuthenticShoes_LTW.Models.ViewModels
+
+@{
+    Layout = "~/Areas/Customer/Views/Shared/_CustomerLayout.cshtml";
+    var products = ViewBag.Products as List<ProductVM>;
+    var brands = ViewBag.Brands as List<AuthenticShoes_LTW.Models.Brand>;
+}
+
+<div class="hero-section">
+    <h1>Chào mừng đến với Authentic Shoes!</h1>
+    <p>Khám phá những đôi giày chính hãng – chuẩn phong cách quốc tế.</p>
+    <a class="btn explore-btn" href="@Url.Action("Index", "Product", new { area = "Customer" })">Khám phá ngay</a>
+</div>
+
+<h3 class="section-title">Sản phẩm nổi bật</h3>
+<div class="product-grid">
+    @if (products != null && products.Count > 0)
+    {
+        foreach (var p in products)
+        {
+            var brandName = brands?.FirstOrDefault(b => b.BrandID == p.BrandID)?.BrandName ?? "Thương hiệu";
+            <div class="product-card">
+                <div class="product-image">
+                    @if (!string.IsNullOrEmpty(p.ImageUrl))
+                    {
+                        <img src="@p.ImageUrl" alt="@p.ProductName" />
+                    }
+                    else
+                    {
+                        <img src="https://via.placeholder.com/200x200?text=No+Image" alt="No Image" />
+                    }
+                </div>
+
+                <div class="product-brand">@brandName</div>
+                <div class="product-name">@p.ProductName</div>
+                <div class="product-price">@String.Format("{0:N0}₫", p.Price)</div>
+                <a href="@Url.Action("Details", "Product", new { area = "Customer", id = p.ProductID })" class="details-link">Chi tiết</a>
+                <a href="@Url.Action("AddToCart", "Cart", new { area = "Customer", productId = p.ProductID })" class="cart-link">
+                    <i class="fa fa-shopping-cart"></i> Thêm vào giỏ
+                </a>
+            </div>
+        }
+    }
+    else
+    {
+        <p>Chưa có sản phẩm nào.</p>
+    }
+</div>
+
+<style>
+    .hero-section {
+        background: url('https://cellphones.com.vn/sforum/wp-content/uploads/2023/08/hinh-nen-desktop-58.jpg') no-repeat center center;
+        background-size: cover;
+        padding: 80px 20px;
+        text-align: center;
+        color: #fff;
+        border-radius: 20px;
+        margin-bottom: 40px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        position: relative;
+    }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            z-index: 0;
+        }
+
+        .hero-section h1,
+        .hero-section p,
+        .hero-section a {
+            position: relative;
+            z-index: 1;
+        }
+
+    .section-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+        padding: 0 30px 30px 30px;
+    }
+
+    .product-card {
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 12px;
+        text-align: center;
+        transition: transform .2s, box-shadow .2s;
+        background: #fff;
+    }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+        }
+
+    .product-brand {
+        font-weight: 700;
+        margin-top: 8px;
+        color: #333;
+    }
+
+    .product-name {
+        font-size: 14px;
+        margin-top: 4px;
+        color: #333;
+        min-height: 36px;
+    }
+
+    .product-price {
+        color: #e60000;
+        font-weight: 700;
+        margin-top: 6px;
+    }
+
+    .details-link,
+    .cart-link,
+    .explore-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 10px 20px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.25s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .details-link {
+        background: linear-gradient(135deg, #f0f0f0, #dcdcdc 90%);
+        color: #007bff !important;
+    }
+
+        .details-link:hover {
+            background: linear-gradient(135deg, #e0e0e0, #c8c8c8 90%);
+            color: #0056b3 !important;
+            transform: scale(1.06);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+    .cart-link {
+        background: linear-gradient(135deg, #007bff, #0056b3 90%);
+        color: #fff !important;
+    }
+
+        .cart-link i.fa-shopping-cart {
+            transition: transform 0.25s ease;
+        }
+
+        .cart-link:hover {
+            background: linear-gradient(135deg, #0056b3, #003f7f 90%);
+            transform: scale(1.06);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            opacity: 0.95;
+        }
+
+            .cart-link:hover i.fa-shopping-cart {
+                transform: translateY(-2px) scale(1.1);
+            }
+
+    .explore-btn {
+        background: linear-gradient(135deg, #ff7a18, #af002d 90%);
+        color: #fff !important;
+    }
+
+        .explore-btn:hover {
+            background: linear-gradient(135deg, #ff944d, #d9303e 90%);
+            transform: scale(1.06);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+            opacity: 0.95;
+        }
+
+        .details-link + .cart-link,
+        .explore-btn + .cart-link {
+            margin-left: 8px;
+
+
+        }
+</style>
+

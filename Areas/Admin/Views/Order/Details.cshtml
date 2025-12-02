@@ -1,0 +1,39 @@
+﻿@model AuthenticShoes_LTW.Models.Order
+
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Chi tiết đơn hàng - @Model.OrderID</h2>
+
+<p><strong>Khách hàng:</strong> @Model.Customer.FullName</p>
+<p><strong>Ngày đặt:</strong> @Model.OrderDate?.ToString("dd/MM/yyyy")</p>
+<p><strong>Địa chỉ:</strong> @Model.ShippingAddress</p>
+<p><strong>Tổng tiền:</strong> @Model.TotalAmount.ToString("C")</p>
+<p><strong>Trạng thái:</strong> @Model.OrderStatus</p>
+
+<h4>Chi tiết sản phẩm</h4>
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Sản phẩm</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+        <th>Thành tiền</th>
+    </tr>
+    @foreach (var item in Model.OrderDetail)
+    {
+        <tr>
+            <td>@item.Product.ProductName</td>
+            <td>@item.UnitPrice.ToString("C")</td>
+            <td>@item.Quantity</td>
+            <td>@(item.UnitPrice * item.Quantity).ToString("C")</td>
+        </tr>
+    }
+</table>
+
+<p>
+    <a href="/Admin/Order" class="btn btn-secondary">Quay lại danh sách</a>
+</p>
+
+

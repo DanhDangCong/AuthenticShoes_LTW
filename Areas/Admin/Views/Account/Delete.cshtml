@@ -1,0 +1,39 @@
+﻿@model AuthenticShoes_LTW.Models.Customer
+
+@{
+    ViewBag.Title = "Delete Account";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="text-danger">Xóa tài khoản</h2>
+
+<h4>Bạn có chắc chắn muốn xóa tài khoản này?</h4>
+<hr />
+
+<div>
+    <dl class="dl-horizontal">
+        <dt>Họ tên</dt>
+        <dd>@Model.FullName</dd>
+
+        <dt>Số điện thoại</dt>
+        <dd>@Model.PhoneNumber</dd>
+
+        <dt>Email</dt>
+        <dd>@Model.Email</dd>
+
+        <dt>Địa chỉ</dt>
+        <dd>@Model.DefaultAddress</dd>
+
+        <dt>Username</dt>
+        <dd>@Model.Username</dd>
+    </dl>
+
+    @using (Html.BeginForm("Delete", "Account", new { id = Model.CustomerID }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Xóa</button>
+        <a href="@Url.Action("Index")" class="btn btn-default">Hủy</a>
+    }
+</div>
+
+

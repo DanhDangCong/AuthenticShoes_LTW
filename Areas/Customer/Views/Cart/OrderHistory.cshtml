@@ -1,0 +1,163 @@
+﻿@model IEnumerable<AuthenticShoes_LTW.Models.Order>
+
+@{
+    ViewBag.Title = "Lịch sử đơn hàng";
+    Layout = "~/Areas/Customer/Views/Shared/_CustomerLayout.cshtml";
+}
+
+<div class="container mt-4 mb-5 nk-orders-page">
+    <h2 class="mb-3 text-uppercase nk-orders-title">Lịch sử đơn hàng</h2>
+
+    @if (!Model.Any())
+    {
+        <p>Bạn chưa có đơn hàng nào.</p>
+    }
+    else
+    {
+        <div class="nk-orders-list">
+            @foreach (var o in Model)
+            {
+                <div class="nk-order-card">
+                    <div class="nk-order-header">
+                      <div class="nk-order-date">
+                          @(o.OrderDate.HasValue ? o.OrderDate.Value.ToString("dd/MM/yyyy HH:mm") : "")
+                      </div>
+                        <div class="nk-order-status">
+                            @o.PaymentMethod
+                        </div>
+                    </div>
+
+                    <div class="nk-order-body">
+                        <div class="nk-order-row">
+                            <span class="label">Tổng tiền</span>
+                            <td>@(Convert.ToDecimal(o.TotalAmount).ToString("N0")) ₫</td>
+                        </div>
+                        <div class="nk-order-row">
+                            <span class="label">Địa chỉ giao hàng</span>
+                            <span class="value">@o.ShippingAddress</span>
+                        </div>
+                    </div>
+
+                    <div class="nk-order-footer">
+                        <a href="@Url.Action("Success", "Cart", new { area = "Customer", id = o.OrderID })"
+                           class="nk-order-link">
+                            Xem chi tiết đơn hàng
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .nk-orders-page {
+        max-width: 960px;
+    }
+
+    .nk-orders-title {
+        letter-spacing: .08em;
+        font-weight: 800;
+        font-size: 20px;
+    }
+
+    .nk-orders-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .nk-order-card {
+        background: #ffffff;
+        border-radius: 16px;
+        border: 1px solid #e5e7eb;
+        padding: 16px 18px 14px;
+        box-shadow: 0 4px 12px rgba(15,23,42,0.04);
+    }
+
+    .nk-order-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .nk-order-date {
+        font-size: 13px;
+        color: #4b5563;
+        margin-top: 2px;
+        font-weight: 500;
+    }
+
+    .nk-order-status {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid #d1d5db;
+        color: #111827;
+        background-color: #f9fafb;
+        font-weight: 600;
+    }
+
+    .nk-order-body {
+        border-top: 1px solid #e5e7eb;
+        border-bottom: 1px solid #e5e7eb;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        margin-top: 6px;
+        margin-bottom: 8px;
+    }
+
+    .nk-order-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 13px;
+        padding: 3px 0;
+    }
+
+        .nk-order-row .label {
+            color: #4b5563;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            font-size: 11px;
+            flex: 0 0 130px;
+            font-weight: 600;
+        }
+
+        .nk-order-row .value {
+            color: #111827;
+            font-weight: 600;
+            text-align: right;
+            flex: 1;
+        }
+
+    .nk-money {
+        font-size: 14px;
+    }
+
+    .nk-order-footer {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 6px;
+    }
+
+    .nk-order-link {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .08em;
+        font-weight: 700;
+        text-decoration: none;
+        color: #111827;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid #d1d5db;
+        background-color: #f9fafb;
+    }
+
+        .nk-order-link:hover {
+            background-color: #e5e7eb;
+        }
+</style>

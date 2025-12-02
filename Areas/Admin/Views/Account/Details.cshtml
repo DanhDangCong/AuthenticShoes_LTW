@@ -1,0 +1,35 @@
+﻿@model AuthenticShoes_LTW.Models.Customer
+
+@{
+    ViewBag.Title = "Thông tin tài khoản";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Thông tin tài khoản</h2>
+
+<div class="card p-3 mb-3">
+    <dl class="row">
+        <dt class="col-md-3">ID</dt>
+        <dd class="col-md-9">@Model.CustomerID</dd>
+
+        <dt class="col-md-3">Họ & Tên</dt>
+        <dd class="col-md-9">@Model.FullName</dd>
+
+        <dt class="col-md-3">Username</dt>
+        <dd class="col-md-9">@Model.Username</dd>
+
+        <dt class="col-md-3">Email</dt>
+        <dd class="col-md-9">@Model.Email</dd>
+
+        <dt class="col-md-3">Số điện thoại</dt>
+        <dd class="col-md-9">@Model.PhoneNumber</dd>
+
+        <dt class="col-md-3">Địa chỉ mặc định</dt>
+        <dd class="col-md-9">@Model.DefaultAddress</dd>
+    </dl>
+</div>
+
+<div>
+    <a href="@Url.Action("Edit", new { id = Model.CustomerID })" class="btn btn-warning">Sửa</a>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Quay lại danh sách</a>
+</div>

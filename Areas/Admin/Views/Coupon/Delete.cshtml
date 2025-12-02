@@ -1,0 +1,29 @@
+﻿@model AuthenticShoes_LTW.Models.Coupon
+
+@{
+    ViewBag.Title = "Xóa Coupon";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2>Xóa Coupon</h2>
+
+<dl class="dl-horizontal mt-3">
+    <dt>Mã coupon:</dt>
+    <dd>@Model.CouponCode</dd>
+
+    <dt>Giảm giá (%):</dt>
+    <dd>@Model.DiscountPercent</dd>
+
+    <dt>Ngày bắt đầu:</dt>
+    <dd>@Model.StartDate.ToString("yyyy-MM-dd")</dd>
+
+    <dt>Ngày kết thúc:</dt>
+    <dd>@Model.EndDate.ToString("yyyy-MM-dd")</dd>
+</dl>
+
+@using (Html.BeginForm("Delete", "Coupon", new { id = Model.CouponID }, FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Hủy</a>
+}

@@ -1,0 +1,15 @@
+﻿@model AuthenticShoes_LTW.Models.Product
+@{
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Thêm sản phẩm";
+}
+
+<h2>Thêm sản phẩm</h2>
+
+@using (Html.BeginForm("Create", "Product", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.Partial("PVCreateEditProduct", Model)
+
+    <button type="submit" class="btn btn-success">Lưu</button>
+}

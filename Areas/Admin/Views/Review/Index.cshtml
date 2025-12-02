@@ -1,0 +1,68 @@
+﻿@model IEnumerable<AuthenticShoes_LTW.Models.ProductReview>
+@{
+    ViewBag.Title = "Đánh giá sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="text-center mb-4">Đánh giá sản phẩm</h2>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>ID</th>
+                <th>Khách hàng</th>
+                <th>Sản phẩm</th>
+                <th>Đánh giá</th>
+                <th>Bình luận</th>
+                <th>Ngày tạo</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var review in Model)
+            {
+                <tr>
+                    <td>@review.ReviewID</td>
+                    <td>@review.Customer?.CustomerName</td>
+                    <td>@review.Product?.ProductName</td>
+                    <td>
+                        @if (review.Rating.HasValue)
+                        {
+                            <span class="badge badge-success">@review.Rating.Value / 5</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-secondary">Chưa đánh giá</span>
+                        }
+                    </td>
+                    <td>@review.ReviewText</td>
+                    <td>@(review.CreatedAt.HasValue ? review.CreatedAt.Value.ToString("dd/MM/yyyy") : "Chưa có")</td>
+                    <td>
+                        <a href="/Admin/Review/Details/@review.ReviewID" class="btn btn-info btn-sm">
+                            <i class="fa fa-eye"></i> Chi tiết
+                        </a>
+                        <a href="/Admin/Review/Delete/@review.ReviewID" class="btn btn-danger btn-sm">
+                            <i class="fa fa-trash"></i> Xóa
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .table-responsive {
+        margin-top: 20px;
+    }
+
+    .badge {
+        font-size: 90%;
+        padding: 0.4em 0.7em;
+    }
+
+    .btn i {
+        margin-right: 4px;
+    }
+</style>
